@@ -61,7 +61,10 @@ export async function initDb() {
     const stmt = this.prepare(sql);
     stmt.bind(params);
     stmt.run();
-    const lastInsertRowid = this.prepare('SELECT last_insert_rowid()').get()[0];
+    // Use this.get() (our overridden wrapper) so it returns {id: <rowid>},
+    // not the raw Statement.get() array. row.id is the last insert rowid.
+    const row = this.get('SELECT last_insert_rowid() AS id');
+    const lastInsertRowid = row ? row.id : undefined;
     stmt.free();
     return { lastInsertRowid };
   };
