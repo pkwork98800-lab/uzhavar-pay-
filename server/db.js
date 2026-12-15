@@ -60,9 +60,10 @@ export async function initDb() {
   _db.run = function(sql, params = []) {
     const stmt = this.prepare(sql);
     stmt.bind(params);
-    const result = stmt.run();
+    stmt.run();
+    const lastInsertRowid = this.prepare('SELECT last_insert_rowid()').get()[0];
     stmt.free();
-    return result;
+    return { lastInsertRowid };
   };
   _db.all = function(sql, params = []) {
     const stmt = this.prepare(sql);
