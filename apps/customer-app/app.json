@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Uzhavar Pay",
+    "slug": "uzhavar-pay-customer",
+    "scheme": "uzhavarpay",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#0c3d1f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.uzhavarpay.customer"
+    },
+    "android": {
+      "package": "com.uzhavarpay.customer",
+      "adaptiveIcon": {
+        "backgroundColor": "#0c3d1f",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

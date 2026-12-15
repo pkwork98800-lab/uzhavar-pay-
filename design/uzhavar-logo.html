@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Noto+Sans+Tamil:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #ffffff; font-family: 'Poppins', sans-serif; }
+  .lockup { display: inline-flex; align-items: center; gap: 26px; padding: 30px 34px; background: #fff; }
+  .mark { display: block; }
+  .txt { display: flex; flex-direction: column; gap: 10px; }
+  .wm { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 84px; letter-spacing: -2.5px; line-height: 1; white-space: nowrap; }
+  .wm .u { position: relative; display: inline-block; }
+  .wm .g { background: linear-gradient(112deg,#43b02a 0%, #2e9e1f 55%, #0e7a1f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wm .b { background: linear-gradient(112deg,#35a7f5 0%, #1878e8 55%, #0d5bd8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; margin-left: 9px; }
+  .leafac { position: absolute; left: 1px; top: -21px; transform: rotate(10deg); }
+  .tag { display: flex; align-items: center; gap: 16px; }
+  .tag .ta { font-family: 'Noto Sans Tamil', sans-serif; font-weight: 700; font-size: 30px; color: #1f8a21; letter-spacing: .4px; }
+  .orn { width: 78px; height: 4px; background: #1f8a21; border-radius: 3px; position: relative; }
+  .orn.dotL::before { content: ''; position: absolute; left: -15px; top: -4.5px; width: 13px; height: 13px; border-radius: 50%; background: #1f8a21; }
+  .orn.dotR::after  { content: ''; position: absolute; right: -15px; top: -4.5px; width: 13px; height: 13px; border-radius: 50%; background: #1f8a21; }
+</style>
+</head>
+<body>
+<div class="lockup" id="lockup">
+  <!-- ===== woven mark: leaf loop × rupee loop ===== -->
+  <svg class="mark" width="430" height="251" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9ed14a"/><stop offset=".5" stop-color="#33a524"/><stop offset="1" stop-color="#0b6e1e"/>
+      </linearGradient>
+      <linearGradient id="bRing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#41b6f8"/><stop offset=".55" stop-color="#1878e8"/><stop offset="1" stop-color="#0b54c8"/>
+      </linearGradient>
+      <linearGradient id="leafG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a8d848"/><stop offset="1" stop-color="#1f7a25"/>
+      </linearGradient>
+      <linearGradient id="rupeeG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3aa5f5"/><stop offset="1" stop-color="#0d4fd0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- blue ring: gap at TOP crossing (green passes over) -->
+    <path d="M285.3 11.1 A140 140 0 1 1 211.1 85.3" fill="none" stroke="url(#bRing)" stroke-width="42" stroke-linecap="round"/>
+    <!-- green ring: gap at BOTTOM crossing (blue passes over) -->
+    <path d="M195.9 268.2 A140 140 0 1 1 269.3 193.6" fill="none" stroke="url(#gRing)" stroke-width="42" stroke-linecap="round"/>
+
+    <!-- three organic leaves with veins -->
+    <g>
+      <path d="M140 246 C139 224 139 198 140 174" stroke="#14581c" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- center leaf -->
+      <path d="M140 165 C114 138 112 84 140 48 C168 84 166 138 140 165 Z" fill="url(#leafG)"/>
+      <path d="M140 159 L140 56" stroke="#eef8e4" stroke-width="3.6" opacity=".85" stroke-linecap="round"/>
+      <path d="M140 128 L126 110 M140 128 L154 110 M140 100 L129 84 M140 100 L151 84" stroke="#eef8e4" stroke-width="2.4" opacity=".6" stroke-linecap="round"/>
+      <!-- left leaf -->
+      <path d="M136 168 C110 160 82 134 76 100 C108 100 132 136 136 168 Z" fill="url(#leafG)"/>
+      <path d="M132 163 L82 108" stroke="#eef8e4" stroke-width="3.2" opacity=".8" stroke-linecap="round"/>
+      <path d="M118 148 L110 128 M104 134 L98 118" stroke="#eef8e4" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>
+      <!-- right leaf -->
+      <path d="M144 168 C170 160 198 134 204 100 C172 100 148 136 144 168 Z" fill="url(#leafG)"/>
+      <path d="M148 163 L198 108" stroke="#eef8e4" stroke-width="3.2" opacity=".8" stroke-linecap="round"/>
+      <path d="M162 148 L170 128 M176 134 L182 118" stroke="#eef8e4" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>
+    </g>
+
+    <!-- bold rupee sign -->
+    <g fill="url(#rupeeG)">
+      <rect x="274" y="72" width="132" height="23" rx="5"/>
+      <rect x="274" y="116" width="132" height="23" rx="5"/>
+      <rect x="308" y="72" width="23" height="124" rx="5"/>
+      <path d="M310 154 L333 154 L400 208 L369 208 Z"/>
+    </g>
+  </svg>
+
+  <!-- ===== wordmark with leaf on the U ===== -->
+  <div class="txt">
+    <div class="wm">
+      <span class="u"><span class="g">U</span>
+        <svg class="leafac" width="40" height="40" viewBox="0 0 40 40">
+          <path d="M36 4C20 5 8 13 6 26c-.4 2.6 1.6 5 4.3 4.7C22 28.7 34 16.6 36 4Z" fill="#3fa531"/>
+          <path d="M9 33C14 24 21 17 30 12" stroke="#0e5c1a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span><span class="g">zhavar</span><span class="b">Pay</span>
+    </div>
+    <div class="tag">
+      <span class="orn dotL"></span>
+      <span class="ta">சந்தை உங்கள் கையில்!</span>
+      <span class="orn dotR"></span>
+    </div>
+  </div>
+</div>
+<script>document.fonts.ready.then(() => { document.title = 'ready'; });</script>
+</body>
+</html>

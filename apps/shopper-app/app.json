@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Uzhavar Pay Shopper",
+    "slug": "uzhavar-pay-shopper",
+    "scheme": "uzhavarpay-shopper",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#0c3d1f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.uzhavarpay.shopper"
+    },
+    "android": {
+      "package": "com.uzhavarpay.shopper",
+      "adaptiveIcon": {
+        "backgroundColor": "#0c3d1f",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

@@ -1,0 +1,1120 @@
+[
+  {
+    "name": "Bananas",
+    "file": "web/public/products/bananas.jpg",
+    "title": "File:Bunch of bananas on sale.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bunch_of_bananas_on_sale.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Bunch_of_bananas_on_sale.jpg/960px-Bunch_of_bananas_on_sale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Wilfredo Rodríguez (Wilfredor)",
+    "attribution": "Own work",
+    "width": 960,
+    "height": 638
+  },
+  {
+    "name": "Tomatoes",
+    "file": "web/public/products/tomatoes.jpg",
+    "title": "File:Fresh tomatoes 2024.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fresh_tomatoes_2024.jpg",
+    "image_source": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Fresh_tomatoes_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Praise03",
+    "attribution": "Own work",
+    "width": 450,
+    "height": 1000
+  },
+  {
+    "name": "Avocado",
+    "file": "web/public/products/avocado.jpg",
+    "title": "Halved Avocados",
+    "source": "https://www.rawpixel.com/image/5970481/halved-avocados",
+    "image_source": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXMxMDE4OS1pbWFnZS1rd3lzZ2tvNy5qcGc.jpg",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": null,
+    "attribution": "\"Halved Avocados\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "width": 600,
+    "height": 400,
+    "score": 8,
+    "alternatives": [
+      {
+        "title": "Halved Avocados",
+        "url": "https://www.rawpixel.com/image/5970481/halved-avocados",
+        "license": "cc0",
+        "score": 8
+      },
+      {
+        "title": "Two ripe avocado halves with the pit removed, placed on a light gray surface.",
+        "url": "https://wordpress.org/photos/photo/267677caa3/",
+        "license": "cc0",
+        "score": 5
+      },
+      {
+        "title": "Avocados (Persea) (1937) by anonymous",
+        "url": "https://www.rawpixel.com/image/2260210/free-illustration-image-fruit-food",
+        "license": "cc0",
+        "score": 5
+      },
+      {
+        "title": "Avocado (Persa) (1912) by Ellen Isham Schutt. Original from U.S. Department of Agriculture Pomological Watercolor Collection. Rare and Special Collections, National Agricultural Library. Digitally enhanced by rawpixel.",
+        "url": "https://www.rawpixel.com/image/2260199/free-illustration-image-avocado-2260199-pollock",
+        "license": "cc0",
+        "score": 5
+      },
+      {
+        "title": "Avocado (Persea) (1916) by Amanda Almira Newton. Original from U.S. Department of Agriculture Pomological Watercolor Collection. Rare and Special Collections, National Agricultural Library. Digitally enhanced by rawpixel.",
+        "url": "https://www.rawpixel.com/image/2260203/free-illustration-image-avocado-avocado-plant-amanda-almira-newton",
+        "license": "cc0",
+        "score": 5
+      }
+    ]
+  },
+  {
+    "name": "Spinach",
+    "file": "web/public/products/spinach.jpg",
+    "title": "A hand is holding a bunch of fresh, vibrant green spinach leaves with curly edges.",
+    "source": "https://wordpress.org/photos/photo/12269689cd/",
+    "image_source": "https://pd.w.org/2026/01/12269689cdfd5dd16.00020454-1536x2048.jpg",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": "Manjil Aryal",
+    "attribution": "\"A hand is holding a bunch of fresh, vibrant green spinach leaves with curly edges.\" by Manjil Aryal is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/."
+  },
+  {
+    "name": "Apples",
+    "file": "web/public/products/apples.jpg",
+    "title": "Red apples fruit bowl",
+    "source": "https://www.rawpixel.com/image/6041947/photo-image-public-domain-fruit-red",
+    "image_source": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJhcHBsZXNfZnJ1aXRfcmVkX2FwcGxlXzEtaW1hZ2Uta3liZWNkOTguanBn.jpg",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": null,
+    "attribution": "\"Red apples fruit bowl\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "width": 600,
+    "height": 904,
+    "score": 11,
+    "alternatives": [
+      {
+        "title": "Red apples fruit bowl",
+        "url": "https://www.rawpixel.com/image/6041947/photo-image-public-domain-fruit-red",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Red apples fruit bowl",
+        "url": "https://www.rawpixel.com/image/6029465/photo-image-public-domain-fruit-red",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Red apples fruit bowl",
+        "url": "https://www.rawpixel.com/image/6041910/photo-image-public-domain-fruit-red",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Red apples fruit bowl",
+        "url": "https://www.rawpixel.com/image/6029393/photo-image-public-domain-fruit-red",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Green and red apples reflection on glass",
+        "url": "https://www.flickr.com/photos/65798313@N06/6404975957",
+        "license": "cc0",
+        "score": 8
+      }
+    ]
+  },
+  {
+    "name": "Onions",
+    "file": "web/public/products/onions.jpg",
+    "title": "File:Mixed onions.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/960px-Mixed_onions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "artist": "Colin",
+    "attribution": "Own work",
+    "width": 960,
+    "height": 960
+  },
+  {
+    "name": "Whole Milk",
+    "file": "web/public/products/whole-milk.jpg",
+    "title": "File:Glass milk bottle cardboard cap and opener.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Glass_milk_bottle_cardboard_cap_and_opener.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Glass_milk_bottle_cardboard_cap_and_opener.jpg/960px-Glass_milk_bottle_cardboard_cap_and_opener.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Bruce C. Cooper (uploader)",
+    "attribution": "Uploader's collections.",
+    "width": 960,
+    "height": 718
+  },
+  {
+    "name": "Greek Yogurt",
+    "file": "web/public/products/greek-yogurt.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  },
+  {
+    "name": "Large Eggs (12)",
+    "file": "web/public/products/large-eggs-12.jpg",
+    "title": "File:Egg cartons with chicken eggs 03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Egg_cartons_with_chicken_eggs_03.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Egg_cartons_with_chicken_eggs_03.jpg/960px-Egg_cartons_with_chicken_eggs_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Krzysztof Golik",
+    "attribution": "Own work",
+    "width": 960,
+    "height": 631
+  },
+  {
+    "name": "Salted Butter",
+    "file": "web/public/products/salted-butter.jpg",
+    "title": "File:Block of butter in butter dish.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Block_of_butter_in_butter_dish.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Block_of_butter_in_butter_dish.jpg/960px-Block_of_butter_in_butter_dish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "artist": "Qwertyxp2000",
+    "attribution": "Own work",
+    "width": 750,
+    "height": 1000
+  },
+  {
+    "name": "Cheddar Cheese",
+    "file": "web/public/products/cheddar-cheese.jpg",
+    "title": "File:Cheeses.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheeses.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Cheeses.jpg/960px-Cheeses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "artist": "lenarc",
+    "attribution": "Own work",
+    "width": 750,
+    "height": 1000
+  },
+  {
+    "name": "Fresh Cream",
+    "file": "web/public/products/fresh-cream.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  },
+  {
+    "name": "Sourdough Bread",
+    "file": "web/public/products/sourdough-bread.jpg",
+    "title": "File:Sourdough Bread Loaf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sourdough_Bread_Loaf.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sourdough_Bread_Loaf.jpg/960px-Sourdough_Bread_Loaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "artist": "Agelaia",
+    "attribution": "Own work",
+    "width": 960,
+    "height": 720
+  },
+  {
+    "name": "Croissants (4)",
+    "file": "web/public/products/croissants-4.jpg",
+    "title": "Croissant Pastry",
+    "source": "https://stocksnap.io/photo/croissant-pastry-3020ACDE09",
+    "image_source": "https://cdn.stocksnap.io/img-thumbs/960w/3020ACDE09.jpg",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": "JESHOOTS.com",
+    "attribution": "\"Croissant Pastry\" by JESHOOTS.com is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "width": 600,
+    "height": 400,
+    "score": 8,
+    "alternatives": [
+      {
+        "title": "Croissant Pastry",
+        "url": "https://stocksnap.io/photo/croissant-pastry-3020ACDE09",
+        "license": "cc0",
+        "score": 8
+      },
+      {
+        "title": "Croissant pastry, food image",
+        "url": "https://www.rawpixel.com/image/6041549/photo-image-public-domain-hand-person",
+        "license": "cc0",
+        "score": 8
+      },
+      {
+        "title": "A cup of black coffee and a croissant pastry on a wooden tray, placed on a table inside a cozy café with modern chairs and large windows overlooking greenery",
+        "url": "https://wordpress.org/photos/photo/28068b0a11/",
+        "license": "cc0",
+        "score": 8
+      },
+      {
+        "title": "Croissants Pastries",
+        "url": "https://stocksnap.io/photo/croissants-pastries-3D35639910",
+        "license": "cc0",
+        "score": 5
+      },
+      {
+        "title": "Croissant Pastries",
+        "url": "https://stocksnap.io/photo/croissant-pastries-8WRBOOQO4X",
+        "license": "cc0",
+        "score": 5
+      }
+    ]
+  },
+  {
+    "name": "Bagels (6)",
+    "file": "web/public/products/bagels-6.jpg",
+    "title": "File:Bagel-Plain-Alt.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bagel-Plain-Alt.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Bagel-Plain-Alt.jpg/960px-Bagel-Plain-Alt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "Public domain",
+    "license_url": "",
+    "artist": "Evan-Amos",
+    "attribution": "Own work",
+    "width": 960,
+    "height": 751
+  },
+  {
+    "name": "Chocolate Muffins (2)",
+    "file": "web/public/products/chocolate-muffins-2.jpg",
+    "title": "Coconut Muffins - IMG_7941",
+    "source": "https://www.flickr.com/photos/15216811@N06/5025148597",
+    "image_source": "https://live.staticflickr.com/4112/5025148597_5efded775c_b.jpg",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "creator": "Nicola since 1972",
+    "attribution": "\"Coconut Muffins - IMG_7941\" by Nicola since 1972 is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+    "width": 600,
+    "height": 400,
+    "score": 3,
+    "alternatives": [
+      {
+        "title": "Coconut Muffins - IMG_7941",
+        "url": "https://www.flickr.com/photos/15216811@N06/5025148597",
+        "license": "by",
+        "score": 3
+      },
+      {
+        "title": "Dulce_de_leche Muffin - ND0_4920",
+        "url": "https://www.flickr.com/photos/15216811@N06/8753463007",
+        "license": "by",
+        "score": 3
+      },
+      {
+        "title": "Home made muffins",
+        "url": "https://www.flickr.com/photos/13934039@N05/3437934591",
+        "license": "by",
+        "score": 3
+      },
+      {
+        "title": "banana muffins on steroids",
+        "url": "https://www.flickr.com/photos/33904751@N04/5341655846",
+        "license": "by",
+        "score": 3
+      },
+      {
+        "title": "Healthy muffins",
+        "url": "https://www.flickr.com/photos/89836183@N02/8235666416",
+        "license": "by",
+        "score": 3
+      }
+    ]
+  },
+  {
+    "name": "Pita Bread",
+    "file": "web/public/products/pita-bread.jpg",
+    "title": "File:Pita Flatbread.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pita_Flatbread.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Pita_Flatbread.jpg/960px-Pita_Flatbread.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "artist": "fugzu",
+    "attribution": "https://www.flickr.com/photos/70253321@N00/2453224059/"
+  },
+  {
+    "name": "Chicken Breast",
+    "file": "web/public/products/chicken-breast.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  },
+  {
+    "name": "Salmon Fillet",
+    "file": "web/public/products/salmon-fillet.jpg",
+    "title": "Salmon Fillet",
+    "source": "https://www.flickr.com/photos/29848680@N08/3411600439",
+    "image_source": "https://live.staticflickr.com/3310/3411600439_3a345af36c_b.jpg",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "creator": "James Bowe",
+    "attribution": "\"Salmon Fillet\" by James Bowe is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+    "width": 600,
+    "height": 345,
+    "score": 6,
+    "alternatives": [
+      {
+        "title": "Salmon Fillet",
+        "url": "https://www.flickr.com/photos/29848680@N08/3411600439",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "White king salmon fillet",
+        "url": "https://www.flickr.com/photos/48889038283@N01/3576413378",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Salmon Fillet on the Mash",
+        "url": "https://www.flickr.com/photos/21045446@N00/6283315549",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Grilling salmon",
+        "url": "https://www.flickr.com/photos/49889671@N03/5958083921",
+        "license": "by",
+        "score": 3
+      },
+      {
+        "title": "Grilled Salmon, Tomato Salsa, Avocado",
+        "url": "https://www.flickr.com/photos/10559879@N00/4176072824",
+        "license": "by-sa",
+        "score": 3
+      }
+    ]
+  },
+  {
+    "name": "Minced Beef",
+    "file": "web/public/products/minced-beef.jpg",
+    "title": "File:Hakket-oksekoed.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hakket-oksekoed.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hakket-oksekoed.jpg/960px-Hakket-oksekoed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "artist": "Gajda-13 at Danish Wikipedia",
+    "attribution": "Transferred from da.wikipedia to Commons by Broadbeer using CommonsHelper.",
+    "width": 960,
+    "height": 689
+  },
+  {
+    "name": "Prawns",
+    "file": "web/public/products/prawns.jpg",
+    "title": "Fresh raw prawns are neatly placed on a green banana leaf in Perumanna, Kozhikode, highlighting local seafood and traditional food preparation.",
+    "source": "https://wordpress.org/photos/photo/8469734b91/",
+    "image_source": "https://pd.w.org/2026/01/8469734b91bde242.63925745-2048x1536.jpeg",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": "Bigul Malayi",
+    "attribution": "\"Fresh raw prawns are neatly placed on a green banana leaf in Perumanna, Kozhikode, highlighting local seafood and traditional food preparation.\" by Bigul Malayi is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "width": 600,
+    "height": 449,
+    "score": 11,
+    "alternatives": [
+      {
+        "title": "Fresh raw prawns are neatly placed on a green banana leaf in Perumanna, Kozhikode, highlighting local seafood and traditional food preparation.",
+        "url": "https://wordpress.org/photos/photo/8469734b91/",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Free delicious prawns image",
+        "url": "https://www.rawpixel.com/image/5917267/image-public-domain-food-free",
+        "license": "cc0",
+        "score": 8
+      },
+      {
+        "title": "raw shrimp 007",
+        "url": "https://www.flickr.com/photos/88158121@N00/4526126815",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "raw shrimp 009",
+        "url": "https://www.flickr.com/photos/88158121@N00/4526126945",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "raw shrimp 006",
+        "url": "https://www.flickr.com/photos/88158121@N00/4526126641",
+        "license": "by",
+        "score": 6
+      }
+    ]
+  },
+  {
+    "name": "Basmati Rice",
+    "file": "web/public/products/basmati-rice.jpg",
+    "title": "Basmati Rice",
+    "source": "https://www.flickr.com/photos/58545726@N02/6121427720",
+    "image_source": "https://live.staticflickr.com/6182/6121427720_bde3e8dc66_b.jpg",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "creator": "cookbookman17",
+    "attribution": "\"Basmati Rice\" by cookbookman17 is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+    "width": 600,
+    "height": 401,
+    "score": 6,
+    "alternatives": [
+      {
+        "title": "Basmati Rice",
+        "url": "https://www.flickr.com/photos/58545726@N02/6121427720",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "grains of rice",
+        "url": "https://www.flickr.com/photos/86112481@N00/3642072038",
+        "license": "by-sa",
+        "score": 6
+      },
+      {
+        "title": "File:Cooked cilantro lime dish basmati rice India.jpg",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=41139851",
+        "license": "by-sa",
+        "score": 6
+      },
+      {
+        "title": "Orange Basmati rice",
+        "url": "https://www.flickr.com/photos/95914901@N08/35106018011",
+        "license": "by-sa",
+        "score": 6
+      },
+      {
+        "title": "File:Basmati Rice India, raw.jpg",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=41139818",
+        "license": "by",
+        "score": 6
+      }
+    ]
+  },
+  {
+    "name": "Pasta",
+    "file": "web/public/products/pasta.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  },
+  {
+    "name": "Olive Oil",
+    "file": "web/public/products/olive-oil.jpg",
+    "title": "Olive oil bottles",
+    "source": "https://www.rawpixel.com/image/6037430/photo-image-public-domain-free-olive",
+    "image_source": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJmb29kX29saXZlX29pbF9saXF1aWRfMC1pbWFnZS1reWJkbXZ4eC5qcGc.jpg",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": null,
+    "attribution": "\"Olive oil bottles\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "width": 600,
+    "height": 400,
+    "score": 11,
+    "alternatives": [
+      {
+        "title": "Olive oil bottles",
+        "url": "https://www.rawpixel.com/image/6037430/photo-image-public-domain-free-olive",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Free olive oil bottle garlic",
+        "url": "https://www.rawpixel.com/image/5927777/photo-image-background-public-domain-black",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Olive oil bottle png sticker",
+        "url": "https://www.rawpixel.com/image/6330026/png-sticker-leaf",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Olive oil bottles store shelf",
+        "url": "https://www.rawpixel.com/image/6112104/photo-image-public-domain-free",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Olive oil bottles",
+        "url": "https://www.flickr.com/photos/69875617@N00/7083621931",
+        "license": "by",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "name": "Tomato Sauce",
+    "file": "web/public/products/tomato-sauce.jpg",
+    "title": "File:Bottle, sauce (AM 2014.24.8-2).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bottle,_sauce_(AM_2014.24.8-2).jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Bottle%2C_sauce_%28AM_2014.24.8-2%29.jpg/960px-Bottle%2C_sauce_%28AM_2014.24.8-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "artist": "\nnot researched; Whittome Stevenson &amp; Co Ltd",
+    "attribution": "API data\nCatalogue record\n\nPhoto"
+  },
+  {
+    "name": "Peanut Butter",
+    "file": "web/public/products/peanut-butter.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  },
+  {
+    "name": "Coffee Beans",
+    "file": "web/public/products/coffee-beans.jpg",
+    "title": "Coffee beans - roasted",
+    "source": "https://www.flickr.com/photos/88798523@N02/14749262442",
+    "image_source": "https://live.staticflickr.com/3865/14749262442_0233c9e068_b.jpg",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "creator": "AndreasPoike",
+    "attribution": "\"Coffee beans - roasted\" by AndreasPoike is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+    "width": 600,
+    "height": 449,
+    "score": 9,
+    "alternatives": [
+      {
+        "title": "Coffee beans - roasted",
+        "url": "https://www.flickr.com/photos/88798523@N02/14749262442",
+        "license": "by",
+        "score": 9
+      },
+      {
+        "title": "Liberica coffee beans, roasted",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=22068884",
+        "license": "by",
+        "score": 9
+      },
+      {
+        "title": "Coffee Beans, Roasted - Credit to https://myfriendscoffee.com/",
+        "url": "https://www.flickr.com/photos/147592390@N06/33836490938",
+        "license": "by",
+        "score": 9
+      },
+      {
+        "title": "Coffee beans roasted",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=86416961",
+        "license": "by-sa",
+        "score": 9
+      },
+      {
+        "title": "Roasted coffee beans",
+        "url": "https://www.flickr.com/photos/44124466731@N01/26402869",
+        "license": "by-sa",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "name": "Potato Chips",
+    "file": "web/public/products/potato-chips.jpg",
+    "title": "Potato chips bag png sticker",
+    "source": "https://www.rawpixel.com/image/6860662/png-sticker-public-domain",
+    "image_source": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2pvYjcyOS0yNDEtcC5wbmc.png",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": null,
+    "attribution": "\"Potato chips bag png sticker\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "width": 600,
+    "height": 600,
+    "score": 11,
+    "alternatives": [
+      {
+        "title": "Potato chips bag png sticker",
+        "url": "https://www.rawpixel.com/image/6860662/png-sticker-public-domain",
+        "license": "cc0",
+        "score": 11
+      },
+      {
+        "title": "Brooklyn Street Scenes - Deli Window Full of Bags of Potato Chips, Park Slope",
+        "url": "https://www.flickr.com/photos/45776673@N04/20016088593",
+        "license": "by",
+        "score": 9
+      },
+      {
+        "title": "Nongshim Sweet Potato Chips",
+        "url": "https://www.flickr.com/photos/96262218@N00/3199311878",
+        "license": "by-sa",
+        "score": 6
+      },
+      {
+        "title": "Organic chips",
+        "url": "https://www.flickr.com/photos/56869573@N00/7983658161",
+        "license": "by-sa",
+        "score": 3
+      },
+      {
+        "title": "2011_12_08",
+        "url": "https://www.flickr.com/photos/43296902@N00/6479563709",
+        "license": "cc0",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "name": "Dark Chocolate",
+    "file": "web/public/products/dark-chocolate.jpg",
+    "title": "File:Green and Black's dark chocolate bar 2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Green_and_Black%27s_dark_chocolate_bar_2.jpg/960px-Green_and_Black%27s_dark_chocolate_bar_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Mx. Granger",
+    "attribution": "Own work",
+    "width": 960,
+    "height": 720
+  },
+  {
+    "name": "Mixed Nuts",
+    "file": "web/public/products/mixed-nuts.jpg",
+    "title": "File:Mixed nuts bowl.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mixed_nuts_bowl.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Mixed_nuts_bowl.jpg/960px-Mixed_nuts_bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "artist": "User:Melchoir",
+    "attribution": "Own work",
+    "width": 960,
+    "height": 759
+  },
+  {
+    "name": "Popcorn",
+    "file": "web/public/products/popcorn.jpg",
+    "title": "Bowl fragrant popcorn munch on",
+    "source": "https://www.rawpixel.com/image/3303690/free-photo-image-popcorn-pop-corn-bowl",
+    "image_source": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYxNjY1MjAxLXdpa2ltZWRpYS1pbWFnZS1rb3dyNGo0cC5qcGc.jpg",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": null,
+    "attribution": "\"Bowl fragrant popcorn munch on\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "width": 600,
+    "height": 397,
+    "score": 8,
+    "alternatives": [
+      {
+        "title": "Bowl fragrant popcorn munch on",
+        "url": "https://www.rawpixel.com/image/3303690/free-photo-image-popcorn-pop-corn-bowl",
+        "license": "cc0",
+        "score": 8
+      },
+      {
+        "title": "Jelly Belly jelly beans and popcorn mixed in a bowl on a table",
+        "url": "https://www.flickr.com/photos/127294011@N07/15762155473",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "bacon popcorn in a bowl butter",
+        "url": "https://www.flickr.com/photos/126560659@N06/30628553451",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Popcorn in ceramic bowl - Credit to https://homegets.com/",
+        "url": "https://www.flickr.com/photos/141436406@N04/49605286673",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Pop corn small bowl",
+        "url": "https://www.rawpixel.com/image/6019778/photo-image-public-domain-food-white",
+        "license": "cc0",
+        "score": 5
+      }
+    ]
+  },
+  {
+    "name": "Orange Juice",
+    "file": "web/public/products/orange-juice.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  },
+  {
+    "name": "Sparkling Water",
+    "file": "web/public/products/sparkling-water.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  },
+  {
+    "name": "Green Tea (20)",
+    "file": "web/public/products/green-tea-20.jpg",
+    "title": "box of green tea teabags",
+    "source": "https://www.europeana.eu/item/2059513/data_foodanddrink_efd_LGMA_1105?utm_source=api&utm_medium=api&utm_campaign=dialialika",
+    "image_source": "https://griffiths.askaboutireland.ie/gv4/dev/fandd_images/box_of_green_tea_teabags.jpg",
+    "license": "by-sa",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "creator": null,
+    "attribution": "\"box of green tea teabags\" is licensed under CC BY-SA 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/3.0/.",
+    "width": 600,
+    "height": 337,
+    "score": 12,
+    "alternatives": [
+      {
+        "title": "box of green tea teabags",
+        "url": "https://www.europeana.eu/item/2059513/data_foodanddrink_efd_LGMA_1105?utm_source=api&utm_medium=api&utm_campaign=dialialika",
+        "license": "by-sa",
+        "score": 12
+      }
+    ]
+  },
+  {
+    "name": "Cola (6)",
+    "file": "web/public/products/cola-6.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  },
+  {
+    "name": "Vanilla Ice Cream",
+    "file": "web/public/products/vanilla-ice-cream.jpg",
+    "title": "File:2019-12-25 01 15 23 An unopened tub of Turkey Hill Homemade Vanilla Premium Ice Cream in the Parkway Village section of Ewing Township, Mercer County, New Jersey.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2019-12-25_01_15_23_An_unopened_tub_of_Turkey_Hill_Homemade_Vanilla_Premium_Ice_Cream_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/2019-12-25_01_15_23_An_unopened_tub_of_Turkey_Hill_Homemade_Vanilla_Premium_Ice_Cream_in_the_Parkway_Village_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Famartin",
+    "attribution": "Own work",
+    "width": 960,
+    "height": 720
+  },
+  {
+    "name": "Frozen Peas",
+    "file": "web/public/products/frozen-peas.jpg",
+    "title": "Peas in a Glass",
+    "source": "https://www.flickr.com/photos/22434330@N00/4630207549",
+    "image_source": "https://live.staticflickr.com/4042/4630207549_19ddff122e_b.jpg",
+    "license": "by-sa",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "creator": "OnTask",
+    "attribution": "\"Peas in a Glass\" by OnTask is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.",
+    "width": 600,
+    "height": 800,
+    "score": 3,
+    "alternatives": [
+      {
+        "title": "Peas in a Glass",
+        "url": "https://www.flickr.com/photos/22434330@N00/4630207549",
+        "license": "by-sa",
+        "score": 3
+      },
+      {
+        "title": "Rice with cabbage and peas / Arroz con col y guisantes.",
+        "url": "https://www.flickr.com/photos/35022955@N06/5050532880",
+        "license": "by",
+        "score": 3
+      },
+      {
+        "title": "TROUT ROE peas, lemon curd",
+        "url": "https://www.flickr.com/photos/68147320@N02/9892782246",
+        "license": "by",
+        "score": 3
+      },
+      {
+        "title": "Frost (en Peas) Nixon",
+        "url": "https://www.flickr.com/photos/68737200@N00/3305192748",
+        "license": "by",
+        "score": 3
+      },
+      {
+        "title": "Vegan fried rice",
+        "url": "https://www.flickr.com/photos/35022955@N06/7893613332",
+        "license": "by",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "name": "Pizza Margherita",
+    "file": "web/public/products/pizza-margherita.jpg",
+    "title": "margherita-pizza-993274_640",
+    "source": "https://www.flickr.com/photos/138362532@N08/23844880429",
+    "image_source": "https://live.staticflickr.com/1547/23844880429_d4b61b9f38.jpg",
+    "license": "pdm",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "creator": "brosilato",
+    "attribution": "\"margherita-pizza-993274_640\" by brosilato is marked with Public Domain Mark 1.0. To view the terms, visit https://creativecommons.org/publicdomain/mark/1.0/.",
+    "width": 500,
+    "height": 333,
+    "score": 8,
+    "alternatives": [
+      {
+        "title": "margherita-pizza-993274_640",
+        "url": "https://www.flickr.com/photos/138362532@N08/23844880429",
+        "license": "pdm",
+        "score": 8
+      },
+      {
+        "title": "Margherita Pizza",
+        "url": "https://www.flickr.com/photos/33993074@N00/8107500946",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Margherita Pizza - Abbotsford Slow Food Convent Cafe",
+        "url": "https://www.flickr.com/photos/10559879@N00/2684906438",
+        "license": "by-sa",
+        "score": 6
+      },
+      {
+        "title": "Margherita Pizza",
+        "url": "https://www.flickr.com/photos/10559879@N00/358114513",
+        "license": "by-sa",
+        "score": 6
+      },
+      {
+        "title": "Margherita Pizza",
+        "url": "https://www.flickr.com/photos/29828581@N00/63999444",
+        "license": "by",
+        "score": 6
+      }
+    ]
+  },
+  {
+    "name": "Fish Fingers (12)",
+    "file": "web/public/products/fish-fingers-12.jpg",
+    "title": "Homemade Fish Fingers",
+    "source": "https://www.flickr.com/photos/48889087714@N01/4427356125",
+    "image_source": "https://live.staticflickr.com/4010/4427356125_d15e556a2c_b.jpg",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "creator": "russelljsmith",
+    "attribution": "\"Homemade Fish Fingers\" by russelljsmith is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+    "width": 600,
+    "height": 800,
+    "score": 6,
+    "alternatives": [
+      {
+        "title": "Homemade Fish Fingers",
+        "url": "https://www.flickr.com/photos/48889087714@N01/4427356125",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Fish Custard",
+        "url": "https://www.flickr.com/photos/89882948@N05/10960253205",
+        "license": "cc0",
+        "score": 5
+      },
+      {
+        "title": "Crispy Chicken Fingers @ 2941",
+        "url": "https://www.flickr.com/photos/97225209@N00/5592824482",
+        "license": "by",
+        "score": 3
+      },
+      {
+        "title": "Image from page 166 of 'The pink fairy book' (1897)",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=131041773",
+        "license": "cc0",
+        "score": 2
+      },
+      {
+        "title": "IMG_0136",
+        "url": "https://www.flickr.com/photos/90844690@N00/8390024984",
+        "license": "by",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "name": "Dish Soap",
+    "file": "web/public/products/dish-soap.jpg",
+    "title": "File:Tesco and Sainsburys own dishwashing liquid.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tesco_and_Sainsburys_own_dishwashing_liquid.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Tesco_and_Sainsburys_own_dishwashing_liquid.jpg/960px-Tesco_and_Sainsburys_own_dishwashing_liquid.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "creator": "Kai Hendry"
+  },
+  {
+    "name": "Paper Towels (2)",
+    "file": "web/public/products/paper-towels-2.jpg",
+    "title": "4. Paper Towel Rolls & Light Bulb",
+    "source": "https://www.flickr.com/photos/31403417@N00/5677045353",
+    "image_source": "https://live.staticflickr.com/5301/5677045353_c126c7dafc_b.jpg",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "creator": "kizzzbeth",
+    "attribution": "\"4. Paper Towel Rolls & Light Bulb\" by kizzzbeth is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+    "width": 600,
+    "height": 896,
+    "score": 9,
+    "alternatives": [
+      {
+        "title": "4. Paper Towel Rolls & Light Bulb",
+        "url": "https://www.flickr.com/photos/31403417@N00/5677045353",
+        "license": "by",
+        "score": 9
+      },
+      {
+        "title": "Ivo through the looking glass (aka, paper towel roll)",
+        "url": "https://www.flickr.com/photos/84428807@N00/8285929797",
+        "license": "by",
+        "score": 9
+      },
+      {
+        "title": "365:13 Empty Paper Towel Roll",
+        "url": "https://www.flickr.com/photos/76991932@N00/3192614463",
+        "license": "by",
+        "score": 9
+      },
+      {
+        "title": "Paper towel roll at our table",
+        "url": "https://www.flickr.com/photos/15131913@N00/5532082397",
+        "license": "by",
+        "score": 9
+      },
+      {
+        "title": "Dewey with paper towel roll",
+        "url": "https://www.flickr.com/photos/34517103@N00/2323089852",
+        "license": "by",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "name": "Laundry Detergent",
+    "file": "web/public/products/laundry-detergent.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  },
+  {
+    "name": "Trash Bags (30)",
+    "file": "web/public/products/trash-bags-30.jpg",
+    "title": "File:A typical black bin bag from the UK 20060811.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_typical_black_bin_bag_from_the_UK_20060811.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/A_typical_black_bin_bag_from_the_UK_20060811.jpg/960px-A_typical_black_bin_bag_from_the_UK_20060811.jpg",
+    "license": "Public domain",
+    "license_url": "https://en.wikipedia.org/wiki/en:public_domain",
+    "creator": "Yuyudevil"
+  },
+  {
+    "name": "Shampoo",
+    "file": "web/public/products/shampoo.jpg",
+    "title": "File:Dove shampoo bottle.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dove_shampoo_bottle.jpg",
+    "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Dove_shampoo_bottle.jpg/960px-Dove_shampoo_bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Ranjima np",
+    "attribution": "Own work",
+    "width": 667,
+    "height": 1000
+  },
+  {
+    "name": "Toothpaste",
+    "file": "web/public/products/toothpaste.jpg",
+    "title": "Minimal toothpaste tube mockup psd in black and white",
+    "source": "https://www.flickr.com/photos/57794015@N05/51912143217",
+    "image_source": "https://live.staticflickr.com/65535/51912143217_f6fc976a5a_b.jpg",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": "skeyndor.oficial",
+    "attribution": "\"Minimal toothpaste tube mockup psd in black and white\" by skeyndor.oficial is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "width": 508,
+    "height": 1000,
+    "score": 8,
+    "alternatives": [
+      {
+        "title": "Minimal toothpaste tube mockup psd in black and white",
+        "url": "https://www.flickr.com/photos/57794015@N05/51912143217",
+        "license": "cc0",
+        "score": 8
+      },
+      {
+        "title": "Minimal toothpaste tube mockup psd in black and white",
+        "url": "https://www.flickr.com/photos/57794015@N05/51913423154",
+        "license": "cc0",
+        "score": 8
+      },
+      {
+        "title": "Minimal toothpaste tube mockup psd in black and white",
+        "url": "https://www.flickr.com/photos/57794015@N05/51913199173",
+        "license": "cc0",
+        "score": 8
+      },
+      {
+        "title": "Multilingual nordic toothpaste tube",
+        "url": "https://www.flickr.com/photos/82365211@N00/2522040782",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Toothpaste tube",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=17054326",
+        "license": "by-sa",
+        "score": 6
+      }
+    ]
+  },
+  {
+    "name": "Hand Soap",
+    "file": "web/public/products/hand-soap.jpg",
+    "title": "Bath & Body Works - Winter Spice Vanilla hand soap",
+    "source": "https://www.flickr.com/photos/39908901@N06/8222986872",
+    "image_source": "https://live.staticflickr.com/8480/8222986872_76ea2409bd_b.jpg",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "creator": "m01229",
+    "attribution": "\"Bath & Body Works - Winter Spice Vanilla hand soap\" by m01229 is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+    "width": 600,
+    "height": 906,
+    "score": 6,
+    "alternatives": [
+      {
+        "title": "Bath & Body Works - Winter Spice Vanilla hand soap",
+        "url": "https://www.flickr.com/photos/39908901@N06/8222986872",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Camille Beckman Bubble Bath, Hand Soap",
+        "url": "https://www.flickr.com/photos/70961631@N05/7158801186",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Pumpkin Spice Hand Soap, Price Chopper, 2014, by Mike Mozart of TheToyChannel and JeepersMedia on YouTube #Pumpkin #Spice",
+        "url": "https://www.flickr.com/photos/39160147@N03/15309250836",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Pumpkin Spice Hand Soap, Price Chopper, 2014, by Mike Mozart of TheToyChannel and JeepersMedia on YouTube #Pumpkin #Spice",
+        "url": "https://www.flickr.com/photos/39160147@N03/15145522009",
+        "license": "by",
+        "score": 6
+      },
+      {
+        "title": "Halloween 2014, Dial Glow in the Dark Hand Soap, 9/2014 by Mike Mozart of TheToyChannel and JeepersMedia on YouTube #Halloween #2014",
+        "url": "https://www.flickr.com/photos/39160147@N03/15173137469",
+        "license": "by",
+        "score": 6
+      }
+    ]
+  },
+  {
+    "name": "Deodorant",
+    "file": "web/public/products/deodorant.jpg",
+    "source": "AI-generated product image",
+    "license": "AI-generated for Uzhavar Pay"
+  }
+]
