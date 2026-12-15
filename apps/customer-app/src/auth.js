@@ -2,7 +2,7 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import * as SecureStore from 'expo-secure-store'
 
-const TOKEN_KEY = 'uzhavar:token'
+const TOKEN_KEY = 'uzhavar_token'
 const AuthCtx = createContext({ user: null, token: null, login: () => {}, logout: () => {}, loading: true })
 
 const API_BASE = process.env.EXPO_PUBLIC_API_URL || ''
