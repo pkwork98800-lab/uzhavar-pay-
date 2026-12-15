@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
+    "postinstall": "node postinstall.cjs",
     "test": "set NODE_ENV=test&& node --test test/*.test.mjs"
   },
   "dependencies": {
@@ -17,10 +18,8 @@
     "express-validator": "^7.3.2",
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
+    "node-gyp": "^10.1.0",
     "uuid": "^14.0.3",
     "winston": "^3.19.0"
-  },
-  "devDependencies": {
-    "node-gyp": "^10.1.0"
   }
 }
