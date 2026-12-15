@@ -106,7 +106,7 @@ export default function CustomerStores() {
           <div className="hero-banner">
             <div className="hb-txt">
               <h1>{t('heroTitle')}</h1>
-              <div className="hb-sub">{t('freeDelivery')} · {t('express')}</div>
+              <div className="hb-sub">{t('fromFields')}</div>
               <Link className="hb-cta" to={`/customer/store/${homeStore.id}`}><Ico n="bolt" s={16} c="#fff" /> {t('shopDeals')}</Link>
             </div>
             <img className="hb-img" src="/cat/fruits-veg.jpg" alt="" />
@@ -152,7 +152,7 @@ export default function CustomerStores() {
                     <div className="row between"><h3>{s.name}</h3><Stars n={s.rating} /></div>
                     <div className="store-tag">{s.tagline}</div>
                     <div className="store-meta">
-                      <span><Ico n="starF" s={13} c="#F59E0B" /> {s.rating} ({(s.reviews / 1000).toFixed(1)}k)</span>
+                      <span><Ico n="starF" s={13} c="#F59E0B" /> {s.rating} ({s.reviews} reviews)</span>
                       <span><Ico n="scooter" s={14} c="#6b7a6e" /> {inr(s.deliveryFee)}</span>
                       <span><Ico n="clock" s={13} c="#6b7a6e" /> {s.etaMin}–{s.etaMax} min</span>
                     </div>
@@ -184,9 +184,8 @@ export default function CustomerStores() {
           <section className="home-sec">
             <h2 className="hico"><Ico n="fire" s={19} c="#F59E0B" /> {t('dealsToday')}</h2>
             <div className="hrow">
-              {deals.map((p, i) => (
+              {deals.map((p) => (
                 <div key={p.id} className="mini-card">
-                  {i % 3 === 0 && <span className="ribbon">SALE</span>}
                   <img className="pimg" src={productImg(p)} alt={p.name} />
                   <div className="prod-name">{p.name}</div>
                   <div className="prod-unit">{p.unit}</div>

@@ -70,9 +70,6 @@ export default function LoginPage() {
           <p style={{ marginTop: 16, fontSize: 12, color: '#6b7a6e', textAlign: 'center' }}>
             Don't have an account? <Link to="/register" style={{ color: '#1f7a25', fontWeight: '700' }}>{t('register') || 'Register'}</Link>
           </p>
-          <p style={{ marginTop: 8, fontSize: 11, color: '#9aa398', textAlign: 'center' }}>
-            Admin: admin@uzhavarpay.in / Admin@12345
-          </p>
         </div>
       </div>
     </div>

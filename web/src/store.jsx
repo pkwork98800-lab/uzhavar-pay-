@@ -138,7 +138,7 @@ export default function StorePortal() {
               <h3 style={{ marginBottom: 12 }}>Profile</h3>
               <div className="fee-row"><span>Name</span><b>{store.name}</b></div>
               <div className="fee-row"><span>Address</span><span>{store.address}</span></div>
-              <div className="fee-row"><span>Rating</span><span><Ico n="starF" s={13} c="#F59E0B" /> {store.rating} ({(store.reviews / 1000).toFixed(1)}k)</span></div>
+              <div className="fee-row"><span>Rating</span><span><Ico n="starF" s={13} c="#F59E0B" /> {store.rating} ({store.reviews} reviews)</span></div>
               <div className="fee-row"><span>Delivery fee</span><span>{inr(store.deliveryFee)}</span></div>
               <div className="fee-row"><span>Minimum basket</span><span>{inr(store.minBasket)}</span></div>
               <div className="fee-row"><span>Delivery radius</span><span>6 km · zones: HSR, Indiranagar, Koramangala</span></div>
