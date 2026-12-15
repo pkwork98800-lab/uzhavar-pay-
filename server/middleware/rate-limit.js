@@ -1,5 +1,5 @@
 // Uzhavar Pay — Rate limiting + security middleware
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 
 // General API rate limit
 export const apiRateLimit = rateLimit({

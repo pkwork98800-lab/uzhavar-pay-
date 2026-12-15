@@ -1,7 +1,7 @@
 // Uzhavar Pay — Backend tests
 import { describe, it, after, before } from 'node:test';
 import assert from 'node:assert';
-import { db } from '../db.js';
+import { db, initDb } from '../db.js';
 import { seed, seedUsers } from '../seed.js';
 
 const API_BASE = 'http://127.0.0.1:8080';
@@ -17,6 +17,8 @@ async function request(path, opts = {}) {
 }
 
 before(async () => {
+  // Ensure DB is initialized before using it directly
+  await initDb();
   // Reset DB
   db.prepare('PRAGMA foreign_keys = OFF').run();
   db.prepare('DELETE FROM order_items').run();
