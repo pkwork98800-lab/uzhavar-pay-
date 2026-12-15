@@ -1,8 +1,24 @@
 // Uzhavar Pay — logger + audit helper
 import winston from 'winston';
+import path from 'path';
+import fs from 'fs';
 import { db } from '../db.js';
 
-const logDir = process.env.LOG_DIR || (process.cwd() + '/logs');
+const logDir = process.env.LOG_DIR || path.join(process.cwd(), 'logs');
+
+// Try to create the log directory, but never crash the app over logs.
+// On Render (and similar hosts) /var/data may not be writable by the app user.
+// stdout/stderr are captured by the platform, so console logging is a safe fallback.
+let fileTransports = [];
+try {
+  fs.mkdirSync(logDir, { recursive: true });
+  fileTransports = [
+    new winston.transports.File({ filename: path.join(logDir, 'error.log'), level: 'error' }),
+    new winston.transports.File({ filename: path.join(logDir, 'combined.log') }),
+  ];
+} catch (e) {
+  console.warn(`[logger] Unable to create log directory "${logDir}": ${e.message}. Falling back to console-only logging.`);
+}
 
 export const logger = winston.createLogger({
   level: process.env.LOG_LEVEL || 'info',
@@ -13,8 +29,7 @@ export const logger = winston.createLogger({
   ),
   transports: [
     new winston.transports.Console(),
-    new winston.transports.File({ filename: logDir + '/error.log', level: 'error' }),
-    new winston.transports.File({ filename: logDir + '/combined.log' }),
+    ...fileTransports,
   ],
 });
 

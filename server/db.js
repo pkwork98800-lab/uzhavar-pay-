@@ -88,7 +88,13 @@ export function getDb() {
 export function saveDb() {
   if (!_db) return;
   const data = _db.export();
-  fs.writeFileSync(DB_PATH, data);
+  try {
+    fs.writeFileSync(DB_PATH, data);
+  } catch (e) {
+    // Degrade gracefully: if the database path isn't writable (e.g. Render's
+    // /var/data mount), keep running in-memory instead of crashing the deploy.
+    console.warn(`[db] Unable to persist database to "${DB_PATH}": ${e.message}. Running in-memory for this session.`);
+  }
 }
 
 export async function closeDb() {
