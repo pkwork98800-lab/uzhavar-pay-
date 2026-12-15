@@ -1,7 +1,5 @@
 // Uzhavar Pay — production seed
-// Populates one store ("Uzhavar Pay") with exactly the 18 catalog items.
-// Safe to re-run: deletes existing products for the store then re-inserts.
-import { db } from './db.js';
+import { getDb, saveDb } from './db.js';
 
 const CATALOG = [
   ['Tomato', 'kg', 35, '🍅'],
@@ -50,98 +48,105 @@ function money(n) {
 }
 
 export function seed() {
-  const upsertStore = db.prepare(`
-    INSERT INTO stores (name, slug, tagline, address, hours, delivery_fee, min_basket, eta_min, eta_max, store_x, store_y, rating, reviews)
-    VALUES (@name, @slug, @tagline, @address, @hours, @delivery_fee, @min_basket, @eta_min, @eta_max, @store_x, @store_y, @rating, @reviews)
-    ON CONFLICT(slug) DO UPDATE SET
-      name=excluded.name, tagline=excluded.tagline, address=excluded.address, hours=excluded.hours,
-      delivery_fee=excluded.delivery_fee, min_basket=excluded.min_basket, eta_min=excluded.eta_min,
-      eta_max=excluded.eta_max, store_x=excluded.store_x, store_y=excluded.store_y,
-      rating=excluded.rating, reviews=excluded.reviews, updated_at=datetime('now')
-  `);
+  const db = getDb();
 
-  upsertStore.run(STORE);
-  const storeRow = db.prepare('SELECT id FROM stores WHERE slug = ?').get(STORE.slug);
+  // Upsert store
+  console.log('[seed] store params:', [STORE.name, STORE.slug, STORE.tagline, STORE.address, STORE.hours, STORE.delivery_fee, STORE.min_basket, STORE.eta_min, STORE.eta_max, STORE.store_x, STORE.store_y, STORE.rating, STORE.reviews]);
+  db.run(
+    `INSERT INTO stores (name, slug, tagline, address, hours, delivery_fee, min_basket, eta_min, eta_max, store_x, store_y, rating, reviews)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(slug) DO UPDATE SET
+       name=excluded.name, tagline=excluded.tagline, address=excluded.address, hours=excluded.hours,
+       delivery_fee=excluded.delivery_fee, min_basket=excluded.min_basket, eta_min=excluded.eta_min,
+       eta_max=excluded.eta_max, store_x=excluded.store_x, store_y=excluded.store_y,
+       rating=excluded.rating, reviews=excluded.reviews, updated_at=datetime('now')`,
+    [STORE.name, STORE.slug, STORE.tagline, STORE.address, STORE.hours, STORE.delivery_fee, STORE.min_basket, STORE.eta_min, STORE.eta_max, STORE.store_x, STORE.store_y, STORE.rating, STORE.reviews]
+  );
+
+  const storeRow = db.get('SELECT id FROM stores WHERE slug = ?', [STORE.slug]);
+  console.log('[seed] storeRow:', storeRow);
   const storeId = storeRow.id;
 
   // Upsert products idempotently for this store
-  const upsertProduct = db.prepare(`
-    INSERT INTO products (store_id, name, unit, price, stock, category, emoji, image_url)
-    VALUES (@store_id, @name, @unit, @price, @stock, @category, @emoji, @image_url)
-    ON CONFLICT(store_id, name) DO UPDATE SET
-      unit=excluded.unit, price=excluded.price, stock=excluded.stock,
-      category=excluded.category, emoji=excluded.emoji, image_url=excluded.image_url,
-      updated_at=datetime('now')
-  `);
-
-  let i = 0;
   for (const [name, unit, price, emoji] of CATALOG) {
-    i++;
-    upsertProduct.run({
-      store_id: storeId,
-      name,
-      unit,
-      price: money(price),
-      stock: 1,
-      category: 'Fruits & Vegetables',
-      emoji,
-      image_url: null,
-    });
+    console.log('[seed] product params:', [storeId, name, unit, money(price), 1, 'Fruits & Vegetables', emoji, null]);
+    db.run(
+      `INSERT INTO products (store_id, name, unit, price, stock, category, emoji, image_url)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(store_id, name) DO UPDATE SET
+         unit=excluded.unit, price=excluded.price, stock=excluded.stock,
+         category=excluded.category, emoji=excluded.emoji, image_url=excluded.image_url,
+         updated_at=datetime('now')`,
+      [storeId, name, unit, money(price), 1, 'Fruits & Vegetables', emoji, null]
+    );
   }
 
   // Settings
-  const upsertSetting = db.prepare(`
-    INSERT INTO settings (key, value, description) VALUES (@key, @value, @description)
-    ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=datetime('now')
-  `);
-  upsertSetting.run({ key: 'service_fee_pct', value: '5', description: 'Service fee percent of subtotal' });
-  upsertSetting.run({ key: 'tax_pct', value: '8', description: 'Tax percent of subtotal' });
-  upsertSetting.run({ key: 'free_delivery_threshold', value: '699', description: 'Free delivery over this subtotal' });
-  upsertSetting.run({ key: 'peak_slot_surcharge', value: '20', description: 'Peak delivery slot surcharge (₹)' });
+  for (const [key, value, description] of [
+    ['service_fee_pct', '5', 'Service fee percent of subtotal'],
+    ['tax_pct', '8', 'Tax percent of subtotal'],
+    ['free_delivery_threshold', '699', 'Free delivery over this subtotal'],
+    ['peak_slot_surcharge', '20', 'Peak delivery slot surcharge (₹)'],
+  ]) {
+    console.log('[seed] settings params:', [key, value, description]);
+    db.run(
+      `INSERT INTO settings (key, value, description) VALUES (?, ?, ?)
+       ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=datetime('now')`,
+      [key, value, description]
+    );
+  }
 
   console.log(`[seed] Store "${STORE.name}" with ${CATALOG.length} products seeded (store id ${storeId}).`);
 
   // Seed shoppers
-  const upsertShopper = db.prepare(`
-    INSERT INTO shoppers (name, phone, vehicle, rating, deliveries, status, online)
-    VALUES (@name, @phone, @vehicle, @rating, @deliveries, 'approved', 0)
-    ON CONFLICT(phone) DO UPDATE SET
-      name=excluded.name, vehicle=excluded.vehicle, rating=excluded.rating, deliveries=excluded.deliveries,
-      status=excluded.status, updated_at=datetime('now')
-  `);
   for (const sp of SHOPPERS) {
-    upsertShopper.run(sp);
+    console.log('[seed] shopper params:', [sp.name, sp.phone, sp.vehicle, sp.rating, sp.deliveries]);
+    db.run(
+      `INSERT INTO shoppers (name, phone, vehicle, rating, deliveries, status, online)
+       VALUES (?, ?, ?, ?, ?, 'approved', 0)
+       ON CONFLICT(phone) DO UPDATE SET
+         name=excluded.name, vehicle=excluded.vehicle, rating=excluded.rating, deliveries=excluded.deliveries,
+         status=excluded.status, updated_at=datetime('now')`,
+      [sp.name, sp.phone, sp.vehicle, sp.rating, sp.deliveries]
+    );
   }
   console.log(`[seed] ${SHOPPERS.length} shoppers seeded.`);
 
+  saveDb();
   return storeId;
 }
 
 export async function seedUsers() {
-  // Create default admin if none exists
-  const existingAdmin = db.prepare("SELECT id FROM users WHERE role = 'admin' LIMIT 1").get();
+  const db = getDb();
+
+  const existingAdmin = db.get("SELECT id FROM users WHERE role = 'admin' LIMIT 1");
   if (!existingAdmin) {
     const bcrypt = await import('bcryptjs');
     const hash = bcrypt.hashSync('Admin@12345', 10);
-    db.prepare(`INSERT INTO users (email, password_hash, role, name, phone) VALUES (?, ?, ?, ?, ?)`)
-      .run('admin@uzhavarpay.in', hash, 'admin', 'Store Administrator', '+91 98000 00000');
+    db.run(
+      `INSERT INTO users (email, password_hash, role, name, phone) VALUES (?, ?, ?, ?, ?)`,
+      ['admin@uzhavarpay.in', hash, 'admin', 'Store Administrator', '+91 98000 00000']
+    );
     console.log('[seed] Default admin created: admin@uzhavarpay.in / Admin@12345 (CHANGE ON FIRST LOGIN)');
   }
 
-  // Create user accounts for shoppers
   const bcrypt = await import('bcryptjs');
-  const shoppers = db.prepare('SELECT * FROM shoppers').all();
+  const shoppers = db.all('SELECT * FROM shoppers');
   for (const sp of shoppers) {
     const email = sp.name.toLowerCase().replace(' ', '.') + '@uzhavarpay.in';
-    const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+    const existing = db.get('SELECT id FROM users WHERE email = ?', [email]);
     if (!existing) {
       const hash = bcrypt.hashSync('Shopper123!', 10);
-      const result = db.prepare(`INSERT INTO users (email, password_hash, role, name, phone) VALUES (?, ?, 'shopper', ?, ?)`)
-        .run(email, hash, sp.name, sp.phone);
-      db.prepare('UPDATE shoppers SET user_id = ? WHERE id = ?').run(result.lastInsertRowid, sp.id);
+      const result = db.run(
+        `INSERT INTO users (email, password_hash, role, name, phone) VALUES (?, ?, 'shopper', ?, ?)`,
+        [email, hash, sp.name, sp.phone]
+      );
+      db.run('UPDATE shoppers SET user_id = ? WHERE id = ?', [result.lastInsertRowid, sp.id]);
       console.log('[seed] Shopper user created:', sp.name, '->', email);
     } else if (!sp.user_id) {
-      db.prepare('UPDATE shoppers SET user_id = ? WHERE id = ?').run(existing.id, sp.id);
+      db.run('UPDATE shoppers SET user_id = ? WHERE id = ?', [existing.id, sp.id]);
     }
   }
+
+  saveDb();
 }

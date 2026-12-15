@@ -26,7 +26,7 @@ export function requireAuth(req, res, next) {
   }
   try {
     const payload = verifyToken(match[1]);
-    const user = db.prepare('SELECT id, email, role, name, phone, is_active FROM users WHERE id = ?').get(payload.sub);
+    const user = db.get('SELECT id, email, role, name, phone, is_active FROM users WHERE id = ?', [payload.sub]);
     if (!user || !user.is_active) {
       return res.status(401).json({ error: 'User not found or inactive' });
     }
@@ -65,7 +65,7 @@ export const requireCustomer = requireRole('customer');
 
 // Helper: get shopper record linked to current user
 export function getShopperByUserId(userId) {
-  return db.prepare('SELECT * FROM shoppers WHERE user_id = ?').get(userId);
+  return db.get('SELECT * FROM shoppers WHERE user_id = ?', [userId]);
 }
 
 export { JWT_SECRET };

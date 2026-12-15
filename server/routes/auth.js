@@ -1,6 +1,6 @@
 // Uzhavar Pay — Auth routes
 import express from 'express';
-import { db } from '../db.js';
+import { db, saveDb } from '../db.js';
 import { requireAuth, requireRole, generateToken } from '../middleware/auth.js';
 import { authRateLimit, apiRateLimit, securityHeaders } from '../middleware/rate-limit.js';
 import { requestLogger } from '../middleware/logger.js';
@@ -23,19 +23,21 @@ router.post('/register', authRateLimit, async (req, res, next) => {
       const e = new Error('Password must be at least 8 characters');
       e.status = 400; throw e;
     }
-    const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+    const existing = db.get('SELECT id FROM users WHERE email = ?', [email]);
     if (existing) {
       const e = new Error('Email already registered');
       e.status = 409; throw e;
     }
     const bcrypt = await import('bcryptjs');
     const hash = await bcrypt.hash(password, 10);
-    const result = db.prepare(
-      'INSERT INTO users (email, password_hash, role, name, phone) VALUES (?, ?, ?, ?, ?)'
-    ).run(email, hash, 'customer', name, phone || null);
+    const result = db.run(
+      'INSERT INTO users (email, password_hash, role, name, phone) VALUES (?, ?, ?, ?, ?)',
+      [email, hash, 'customer', name, phone || null]
+    );
     const user = { id: result.lastInsertRowid, email, role: 'customer', name, phone: phone || null };
     const token = generateToken(user);
     auditLog({ actor: user, action: 'register', entityType: 'user', entityId: user.id, newValues: { email, role: 'customer' }, req });
+    saveDb();
     res.status(201).json({ user: { id: user.id, email, role: user.role, name, phone }, token });
   } catch (e) { next(e); }
 });
@@ -45,7 +47,7 @@ router.post('/login', authRateLimit, async (req, res, next) => {
   try {
     const { email, password } = req.body;
     requireFields(req.body, ['email', 'password']);
-    const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+    const user = db.get('SELECT * FROM users WHERE email = ?', [email]);
     if (!user) {
       const e = new Error('Invalid credentials'); e.status = 401; throw e;
     }
@@ -84,12 +86,13 @@ router.post('/change-password', requireAuth, async (req, res, next) => {
     if (typeof newPassword !== 'string' || newPassword.length < 8) {
       const e = new Error('New password must be at least 8 characters'); e.status = 400; throw e;
     }
-    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
+    const user = db.get('SELECT * FROM users WHERE id = ?', [req.user.id]);
     const bcrypt = await import('bcryptjs');
     const ok = await bcrypt.compare(currentPassword, user.password_hash);
     if (!ok) { const e = new Error('Current password is incorrect'); e.status = 401; throw e; }
     const hash = await bcrypt.hash(newPassword, 10);
-    db.prepare('UPDATE users SET password_hash = ?, updated_at = datetime(\'now\') WHERE id = ?').run(hash, req.user.id);
+    db.run('UPDATE users SET password_hash = ?, updated_at = datetime(\'now\') WHERE id = ?', [hash, req.user.id]);
+    saveDb();
     auditLog({ actor: req.user, action: 'change_password', entityType: 'user', entityId: req.user.id, newValues: {}, req });
     res.json({ ok: true });
   } catch (e) { next(e); }

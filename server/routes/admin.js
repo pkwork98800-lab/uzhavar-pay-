@@ -14,17 +14,17 @@ router.use(apiRateLimit);
 
 // GET /api/admin/stats
 router.get('/stats', requireAuth, requireAdmin, (_req, res) => {
-  const delivered = db.prepare("SELECT * FROM orders WHERE status = 'delivered'").all();
+  const delivered = db.all("SELECT * FROM orders WHERE status = 'delivered'");
   const gmv = delivered.reduce((s, o) => s + o.total, 0);
-  const allItems = db.prepare('SELECT * FROM order_items').all();
+  const allItems = db.all('SELECT * FROM order_items');
   const resolved = allItems.filter(i => i.state !== 'pending');
   const subs = resolved.filter(i => i.state === 'substituted' || i.state === 'refunded').length;
-  const online = db.prepare("SELECT COUNT(*) AS c FROM shoppers WHERE status = 'approved' AND online = 1").get().c;
-  const totalShoppers = db.prepare('SELECT COUNT(*) AS c FROM shoppers').get().c;
-  const totalOrders = db.prepare('SELECT COUNT(*) AS c FROM orders').get().c;
-  const totalProducts = db.prepare('SELECT COUNT(*) AS c FROM products').get().c;
-  const liveProducts = db.prepare("SELECT COUNT(*) AS c FROM products WHERE stock = 1").get().c;
-  const openOrders = db.prepare("SELECT COUNT(*) AS c FROM orders WHERE status IN ('placed','shopping','ready','en_route')").get().c;
+  const online = db.get("SELECT COUNT(*) AS c FROM shoppers WHERE status = 'approved' AND online = 1").c;
+  const totalShoppers = db.get('SELECT COUNT(*) AS c FROM shoppers').c;
+  const totalOrders = db.get('SELECT COUNT(*) AS c FROM orders').c;
+  const totalProducts = db.get('SELECT COUNT(*) AS c FROM products').c;
+  const liveProducts = db.get("SELECT COUNT(*) AS c FROM products WHERE stock = 1").c;
+  const openOrders = db.get("SELECT COUNT(*) AS c FROM orders WHERE status IN ('placed','shopping','ready','en_route')").c;
 
   res.json({
     orders: totalOrders,
@@ -46,24 +46,24 @@ router.get('/stats', requireAuth, requireAdmin, (_req, res) => {
 // GET /api/admin/batches — open unassigned orders + orders for a shopper
 router.get('/batches', requireAuth, requireAdmin, (req, res) => {
   const { shopperId } = req.query;
-  const open = db.prepare("SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.status = 'placed' AND o.shopper_id IS NULL ORDER BY o.created_at ASC").all();
+  const open = db.all("SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.status = 'placed' AND o.shopper_id IS NULL ORDER BY o.created_at ASC");
   let mine = [];
   if (shopperId) {
-    mine = db.prepare("SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.shopper_id = ? ORDER BY o.created_at DESC").all(shopperId);
+    mine = db.all("SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.shopper_id = ? ORDER BY o.created_at DESC", [shopperId]);
   }
   res.json({ open: open.map(parseOrder), mine: mine.map(parseOrder) });
 });
 
 // GET /api/admin/stores/:id/orders — orders for a store
 router.get('/stores/:id/orders', requireAuth, requireAdmin, (req, res) => {
-  const orders = db.prepare("SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.store_id = ? ORDER BY o.created_at DESC").all(req.params.id);
+  const orders = db.all("SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.store_id = ? ORDER BY o.created_at DESC", [req.params.id]);
   res.json({ orders: orders.map(parseOrder) });
 });
 
 // GET /api/admin/audit — recent audit log
 router.get('/audit', requireAuth, requireAdmin, (req, res) => {
   const { limit = '50', offset = '0' } = req.query;
-  const logs = db.prepare('SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT ? OFFSET ?').all(Number(limit), Number(offset));
+  const logs = db.all('SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT ? OFFSET ?', [Number(limit), Number(offset)]);
   res.json({ logs, count: logs.length });
 });
 

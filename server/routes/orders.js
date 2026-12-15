@@ -1,6 +1,6 @@
 // Uzhavar Pay — Order routes
 import express from 'express';
-import { db } from '../db.js';
+import { db, saveDb } from '../db.js';
 import { requireAuth, requireRole, requireShopper, requireCustomer, requireAdmin, getShopperByUserId } from '../middleware/auth.js';
 import { apiRateLimit, securityHeaders, orderRateLimit } from '../middleware/rate-limit.js';
 import { requestLogger } from '../middleware/logger.js';
@@ -18,13 +18,13 @@ const ITEM_STATES = ['pending', 'picked', 'oos_proposed', 'substituted', 'refund
 const ORDER_STATUSES = ['placed', 'shopping', 'ready', 'en_route', 'delivered', 'cancelled'];
 
 function getStoreId() {
-  const s = db.prepare('SELECT id FROM stores WHERE slug = ?').get(STORE_SLUG);
+  const s = db.get('SELECT id FROM stores WHERE slug = ?', [STORE_SLUG]);
   if (!s) throw Object.assign(new Error('Store not found'), { status: 500 });
   return s.id;
 }
 
 function getSettings() {
-  const rows = db.prepare('SELECT key, value FROM settings').all();
+  const rows = db.all('SELECT key, value FROM settings');
   const s = {};
   for (const r of rows) s[r.key] = r.value;
   return s;
@@ -69,8 +69,7 @@ router.get('/', requireAuth, async (req, res, next) => {
     sql += ` ORDER BY o.created_at DESC LIMIT ? OFFSET ?`;
     params.push(Number(limit), Number(offset));
 
-    const orders = db.prepare(sql).all(params);
-    // Parse embedded JSON fields
+    const orders = db.all(sql, params);
     const parsed = orders.map(o => parseOrder(o));
     res.json({ orders, count: parsed.length });
   } catch (e) { next(e); }
@@ -79,7 +78,7 @@ router.get('/', requireAuth, async (req, res, next) => {
 // ---- GET /api/orders/:id ----
 router.get('/:id', requireAuth, async (req, res, next) => {
   try {
-    const o = db.prepare(`SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.id = ?`).get(req.params.id);
+    const o = db.get(`SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.id = ?`, [req.params.id]);
     if (!o) return res.status(404).json({ error: 'Order not found' });
 
     // Authorization: customer owns it, shopper assigned, or admin
@@ -91,9 +90,9 @@ router.get('/:id', requireAuth, async (req, res, next) => {
       if (!sp || o.shopper_id !== sp.id) return res.status(403).json({ error: 'Not assigned to you' });
     }
 
-    const items = db.prepare('SELECT * FROM order_items WHERE order_id = ? ORDER BY created_at ASC').all(req.params.id);
-    const chat = db.prepare('SELECT * FROM order_chat WHERE order_id = ? ORDER BY created_at ASC').all(req.params.id);
-    const timeline = db.prepare('SELECT * FROM order_timeline WHERE order_id = ? ORDER BY created_at ASC').all(req.params.id);
+    const items = db.all('SELECT * FROM order_items WHERE order_id = ? ORDER BY created_at ASC', [req.params.id]);
+    const chat = db.all('SELECT * FROM order_chat WHERE order_id = ? ORDER BY created_at ASC', [req.params.id]);
+    const timeline = db.all('SELECT * FROM order_timeline WHERE order_id = ? ORDER BY created_at ASC', [req.params.id]);
 
     const order = parseOrder(o);
     order.items = items;
@@ -105,7 +104,8 @@ router.get('/:id', requireAuth, async (req, res, next) => {
 
 // ---- POST /api/orders - create order ----
 router.post('/', orderRateLimit, requireAuth, requireCustomer, async (req, res, next) => {
-  const tx = db.transaction(() => {
+  const tx = db.prepare('BEGIN');
+  try {
     const { storeId, items, slot, payment, tip = 0, subDefault = 'best', address } = req.body;
     requireFields(req.body, ['items', 'payment']);
     if (!Array.isArray(items) || items.length === 0) {
@@ -121,14 +121,14 @@ router.post('/', orderRateLimit, requireAuth, requireCustomer, async (req, res, 
     }
 
     const settings = getSettings();
-    const store = db.prepare('SELECT * FROM stores WHERE id = ?').get(storeIdResolved);
+    const store = db.get('SELECT * FROM stores WHERE id = ?', [storeIdResolved]);
 
     // Validate items against catalog, compute subtotal
     let subtotal = 0;
     const validatedItems = [];
     for (const it of items) {
       requireFields(it, ['productId', 'qty']);
-      const p = db.prepare('SELECT * FROM products WHERE id = ? AND store_id = ?').get(it.productId, storeIdResolved);
+      const p = db.get('SELECT * FROM products WHERE id = ? AND store_id = ?', [it.productId, storeIdResolved]);
       if (!p) {
         const e = new Error(`Product not found: ${it.productId}`); e.status = 400; throw e;
       }
@@ -155,39 +155,38 @@ router.post('/', orderRateLimit, requireAuth, requireCustomer, async (req, res, 
     const now = new Date().toISOString();
     const orderId = 'G' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
 
-    const customer = db.prepare('SELECT name, phone FROM users WHERE id = ?').get(req.user.id);
+    const customer = db.get('SELECT name, phone FROM users WHERE id = ?', [req.user.id]);
     const customerName = address?.name || customer?.name || 'Customer';
     const customerPhone = address?.phone || customer?.phone || null;
 
-    db.prepare(`
-      INSERT INTO orders (id, store_id, customer_id, status, payment_method, payment_status,
+    db.run(
+      `INSERT INTO orders (id, store_id, customer_id, status, payment_method, payment_status,
         subtotal, delivery_fee, service_fee, tax, tip, total,
         address_line, address_x, address_y, slot_date, slot_label, slot_peak, sub_default,
         customer_name, customer_phone, created_at, updated_at)
-      VALUES (?, ?, ?, 'placed', ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(
-      orderId, storeIdResolved, req.user.id, payment,
-      subtotal, delivery, service, tax, tipAmt, total,
-      address?.line || '', address?.x ?? 82, address?.y ?? 22,
-      slot?.date || null, slot?.label || null, slot?.peak ? 1 : 0, subDefault,
-      customerName, customerPhone, now, now
+       VALUES (?, ?, ?, 'placed', ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [orderId, storeIdResolved, req.user.id, payment,
+       subtotal, delivery, service, tax, tipAmt, total,
+       address?.line || '', address?.x ?? 82, address?.y ?? 22,
+       slot?.date || null, slot?.label || null, slot?.peak ? 1 : 0, subDefault,
+       customerName, customerPhone, now, now]
     );
 
     for (const { product, qty } of validatedItems) {
       const itemId = 'item' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
       const itemKey = 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      db.prepare(`
-        INSERT INTO order_items (id, key, order_id, product_id, name, unit, qty, unit_price, state, sub_pref, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)
-      `).run(itemId, itemKey, orderId, product.id, product.name, product.unit, qty, product.price, subDefault, now);
+      db.run(
+        `INSERT INTO order_items (id, key, order_id, product_id, name, unit, qty, unit_price, state, sub_pref, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
+        [itemId, itemKey, orderId, product.id, product.name, product.unit, qty, product.price, subDefault, now]
+      );
     }
 
-    db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Order placed', ?)`).run(orderId, now);
+    db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Order placed', ?)`, [orderId, now]);
 
-    const order = db.prepare(`SELECT * FROM orders WHERE id = ?`).get(orderId);
-    const orderItems = db.prepare('SELECT * FROM order_items WHERE order_id = ? ORDER BY created_at ASC').all(orderId);
+    const order = db.get(`SELECT * FROM orders WHERE id = ?`, [orderId]);
+    const orderItems = db.all('SELECT * FROM order_items WHERE order_id = ? ORDER BY created_at ASC', [orderId]);
 
-    // payment_status for COD is 'pending' (paid on delivery), online starts 'pending' awaiting provider confirmation
     const result = {
       ...parseOrder(order),
       items: orderItems,
@@ -195,12 +194,8 @@ router.post('/', orderRateLimit, requireAuth, requireCustomer, async (req, res, 
       message: payment === 'cod' ? 'Order placed — pay cash on delivery' : 'Order placed — await payment confirmation'
     };
 
+    saveDb();
     auditLog({ actor: req.user, action: 'create_order', entityType: 'order', entityId: orderId, newValues: { total, payment, items: orderItems.length }, req });
-    return result;
-  });
-
-  try {
-    const result = tx();
     res.status(201).json(result);
   } catch (e) { next(e); }
 });
@@ -212,8 +207,9 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
     const e = new Error('actor and type are required'); e.status = 400; throw e;
   }
 
-  const tx = db.transaction(() => {
-    const o = db.prepare('SELECT * FROM orders WHERE id = ?').get(req.params.id);
+  const tx = db.prepare('BEGIN');
+  try {
+    const o = db.get('SELECT * FROM orders WHERE id = ?', [req.params.id]);
     if (!o) {
       const e = new Error('Order not found'); e.status = 404; throw e;
     }
@@ -233,7 +229,7 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
       const e = new Error('Actor does not match your role'); e.status = 403; throw e;
     }
 
-    const item = (key) => db.prepare('SELECT * FROM order_items WHERE key = ? AND order_id = ?').get(key, req.params.id);
+    const item = (key) => db.get('SELECT * FROM order_items WHERE key = ? AND order_id = ?', [key, req.params.id]);
     const now = new Date().toISOString();
 
     switch (type) {
@@ -242,12 +238,12 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
           const e = new Error('Order already taken'); e.status = 409; throw e;
         }
         const spId = payload.shopperId;
-        const sp = db.prepare('SELECT * FROM shoppers WHERE id = ? AND status = ?').get(spId, 'approved');
+        const sp = db.get('SELECT * FROM shoppers WHERE id = ? AND status = ?', [spId, 'approved']);
         if (!sp) {
           const e = new Error('Shopper not approved'); e.status = 400; throw e;
         }
-        db.prepare('UPDATE orders SET shopper_id = ?, status = \'shopping\', updated_at = ? WHERE id = ?').run(spId, now, req.params.id);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Shopper accepted — shopping started', ?)`).run(req.params.id, now);
+        db.run('UPDATE orders SET shopper_id = ?, status = \'shopping\', updated_at = ? WHERE id = ?', [spId, now, req.params.id]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Shopper accepted — shopping started', ?)`, [req.params.id, now]);
         break;
       }
       case 'picked': { // shopper marks item picked
@@ -258,8 +254,8 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
         if (!it) {
           const e = new Error('Item not found'); e.status = 404; throw e;
         }
-        db.prepare(`UPDATE order_items SET state = 'picked', replacement_product_id = NULL, replacement_name = NULL, replacement_unit_price = NULL WHERE key = ?`).run(payload.key);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Item picked: ' || (SELECT name FROM order_items WHERE key = ?), ?)`).run(req.params.id, payload.key, now);
+        db.run(`UPDATE order_items SET state = 'picked', replacement_product_id = NULL, replacement_name = NULL, replacement_unit_price = NULL WHERE key = ?`, [payload.key]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Item picked: ' || (SELECT name FROM order_items WHERE key = ?), ?)`, [req.params.id, payload.key, now]);
         break;
       }
       case 'propose_oos': { // shopper proposes replacement
@@ -267,33 +263,33 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
         if (!it) {
           const e = new Error('Item not found'); e.status = 404; throw e;
         }
-        const rp = payload.replacementId ? db.prepare('SELECT * FROM products WHERE id = ? AND store_id = ? AND stock = 1').get(payload.replacementId, o.store_id) : null;
+        const rp = payload.replacementId ? db.get('SELECT * FROM products WHERE id = ? AND store_id = ? AND stock = 1', [payload.replacementId, o.store_id]) : null;
         if (!rp) {
           const e = new Error('Replacement product not available'); e.status = 400; throw e;
         }
-        db.prepare(`UPDATE order_items SET state = 'oos_proposed', replacement_product_id = ?, replacement_name = ?, replacement_unit_price = ? WHERE key = ?`).run(rp.id, rp.name, rp.price, payload.key);
-        db.prepare(`INSERT INTO order_chat (order_id, from_actor, text, created_at) VALUES (?, 'shopper', ?, ?)`).run(req.params.id, `${it.name} is out of stock — I suggest ${rp.name} (${rp.unit}). Approve?`, now);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Out of stock: ' || (SELECT name FROM order_items WHERE key = ?) || ' → proposed replacement', ?)`).run(req.params.id, payload.key, now);
+        db.run(`UPDATE order_items SET state = 'oos_proposed', replacement_product_id = ?, replacement_name = ?, replacement_unit_price = ? WHERE key = ?`, [rp.id, rp.name, rp.price, payload.key]);
+        db.run(`INSERT INTO order_chat (order_id, from_actor, text, created_at) VALUES (?, 'shopper', ?, ?)`, [req.params.id, `${it.name} is out of stock — I suggest ${rp.name} (${rp.unit}). Approve?`, now]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Out of stock: ' || (SELECT name FROM order_items WHERE key = ?) || ' → proposed replacement', ?)`, [req.params.id, payload.key, now]);
         break;
       }
       case 'checkout': { // shopper finishes picking
         if (o.status !== 'shopping') {
           const e = new Error('Bad state'); e.status = 409; throw e;
         }
-        const unresolved = db.prepare(`SELECT COUNT(*) AS c FROM order_items WHERE order_id = ? AND state = 'pending'`).get(req.params.id).c;
+        const unresolved = db.get(`SELECT COUNT(*) AS c FROM order_items WHERE order_id = ? AND state = 'pending'`, [req.params.id]).c;
         if (unresolved > 0) {
           const e = new Error('All items must be resolved before checkout'); e.status = 409; throw e;
         }
-        db.prepare('UPDATE orders SET status = \'ready\', updated_at = ? WHERE id = ?').run(now, req.params.id);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Checked out — order packed & staged', ?)`).run(req.params.id, now);
+        db.run('UPDATE orders SET status = \'ready\', updated_at = ? WHERE id = ?', [now, req.params.id]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Checked out — order packed & staged', ?)`, [req.params.id, now]);
         break;
       }
       case 'start_delivery': {
         if (o.status !== 'ready') {
           const e = new Error('Bad state'); e.status = 409; throw e;
         }
-        db.prepare('UPDATE orders SET status = \'en_route\', en_route_at = ?, updated_at = ? WHERE id = ?').run(now, now, req.params.id);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Out for delivery', ?)`).run(req.params.id, now);
+        db.run('UPDATE orders SET status = \'en_route\', en_route_at = ?, updated_at = ? WHERE id = ?', [now, now, req.params.id]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Out for delivery', ?)`, [req.params.id, now]);
         break;
       }
       case 'deliver': {
@@ -302,11 +298,11 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
         }
         const proofType = payload.proofType || 'photo';
         const proofValue = payload.proofValue || 'doorstep.jpg';
-        db.prepare(`UPDATE orders SET status = 'delivered', delivered_at = ?, updated_at = ?, proof_type = ?, proof_value = ? WHERE id = ?`).run(now, now, proofType, proofValue, req.params.id);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Delivered (' || ? || ')', ?)`).run(req.params.id, proofType === 'otp' ? 'OTP ' + proofValue : 'photo proof', now);
+        db.run(`UPDATE orders SET status = 'delivered', delivered_at = ?, updated_at = ?, proof_type = ?, proof_value = ? WHERE id = ?`, [now, now, proofType, proofValue, req.params.id]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Delivered (' || ? || ')', ?)`, [req.params.id, proofType === 'otp' ? 'OTP ' + proofValue : 'photo proof', now]);
         // Mark payment as paid for COD on delivery
         if (o.payment_method === 'cod') {
-          db.prepare(`UPDATE orders SET payment_status = 'paid' WHERE id = ?`).run(req.params.id);
+          db.run(`UPDATE orders SET payment_status = 'paid' WHERE id = ?`, [req.params.id]);
         }
         break;
       }
@@ -318,8 +314,8 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
         if (!it || it.state !== 'oos_proposed') {
           const e = new Error('No proposal to approve'); e.status = 409; throw e;
         }
-        db.prepare(`UPDATE order_items SET state = 'substituted' WHERE key = ?`).run(payload.key);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Substitution approved: ' || (SELECT name FROM order_items WHERE key = ?) || ' → ' || (SELECT replacement_name FROM order_items WHERE key = ?), ?)`).run(req.params.id, payload.key, payload.key, now);
+        db.run(`UPDATE order_items SET state = 'substituted' WHERE key = ?`, [payload.key]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Substitution approved: ' || (SELECT name FROM order_items WHERE key = ?) || ' → ' || (SELECT replacement_name FROM order_items WHERE key = ?), ?)`, [req.params.id, payload.key, payload.key, now]);
         recomputeTotals(req.params.id);
         break;
       }
@@ -331,8 +327,8 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
         if (!it || it.state !== 'oos_proposed') {
           const e = new Error('No proposal to refund'); e.status = 409; throw e;
         }
-        db.prepare(`UPDATE order_items SET state = 'refunded', replacement_product_id = NULL, replacement_name = NULL, replacement_unit_price = NULL WHERE key = ?`).run(payload.key);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Refund instead of replacement: ' || (SELECT name FROM order_items WHERE key = ?), ?)`).run(req.params.id, payload.key, now);
+        db.run(`UPDATE order_items SET state = 'refunded', replacement_product_id = NULL, replacement_name = NULL, replacement_unit_price = NULL WHERE key = ?`, [payload.key]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Refund instead of replacement: ' || (SELECT name FROM order_items WHERE key = ?), ?)`, [req.params.id, payload.key, now]);
         recomputeTotals(req.params.id);
         break;
       }
@@ -343,8 +339,8 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
         if (req.user.role === 'shopper' && o.status !== 'placed') {
           const e = new Error('Cannot cancel'); e.status = 409; throw e;
         }
-        db.prepare("UPDATE orders SET status = 'cancelled', cancelled_at = ?, updated_at = ? WHERE id = ?").run(now, now, req.params.id);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Order cancelled', ?)`).run(req.params.id, now);
+        db.run("UPDATE orders SET status = 'cancelled', cancelled_at = ?, updated_at = ? WHERE id = ?", [now, now, req.params.id]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Order cancelled', ?)`, [req.params.id, now]);
         break;
       }
       case 'rate': {
@@ -358,8 +354,8 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
         if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
           const e = new Error('Rating must be 1-5'); e.status = 400; throw e;
         }
-        db.prepare('UPDATE orders SET rating = ?, updated_at = ? WHERE id = ?').run(stars, now, req.params.id);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Rated ' || ? || ' stars', ?)`).run(req.params.id, stars, now);
+        db.run('UPDATE orders SET rating = ?, updated_at = ? WHERE id = ?', [stars, now, req.params.id]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Rated ' || ? || ' stars', ?)`, [req.params.id, stars, now]);
         break;
       }
       case 'set_tip': {
@@ -367,8 +363,8 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
           const e = new Error('Customer only'); e.status = 403; throw e;
         }
         const amt = positiveNumber(payload.amount, 'tip');
-        db.prepare('UPDATE orders SET tip = ?, total = total - (SELECT tip FROM orders WHERE id = ?) + ?, updated_at = ? WHERE id = ?').run(amt, req.params.id, amt, now, req.params.id);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Tip updated to ₹' || ?, ?)`).run(req.params.id, amt, now);
+        db.run('UPDATE orders SET tip = ?, total = total - (SELECT tip FROM orders WHERE id = ?) + ?, updated_at = ? WHERE id = ?', [amt, req.params.id, amt, now, req.params.id]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Tip updated to ₹' || ?, ?)`, [req.params.id, amt, now]);
         break;
       }
       case 'assign': { // admin assigns shopper
@@ -379,20 +375,20 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
           const e = new Error('Bad state for assignment'); e.status = 409; throw e;
         }
         const spId = payload.shopperId;
-        const sp = db.prepare('SELECT * FROM shoppers WHERE id = ? AND status = ?').get(spId, 'approved');
+        const sp = db.get('SELECT * FROM shoppers WHERE id = ? AND status = ?', [spId, 'approved']);
         if (!sp) {
           const e = new Error('Shopper not approved'); e.status = 400; throw e;
         }
-        db.prepare('UPDATE orders SET shopper_id = ?, status = CASE WHEN status = \'placed\' THEN \'shopping\' ELSE status END, updated_at = ? WHERE id = ?').run(spId, now, req.params.id);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Admin assigned shopper', ?)`).run(req.params.id, now);
+        db.run('UPDATE orders SET shopper_id = ?, status = CASE WHEN status = \'placed\' THEN \'shopping\' ELSE status END, updated_at = ? WHERE id = ?', [spId, now, req.params.id]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Admin assigned shopper', ?)`, [req.params.id, now]);
         break;
       }
       case 'refund_order': { // admin refunds
         if (req.user.role !== 'admin') {
           const e = new Error('Admin only'); e.status = 403; throw e;
         }
-        db.prepare("UPDATE orders SET payment_status = 'refunded', updated_at = ? WHERE id = ?").run(now, req.params.id);
-        db.prepare(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Full refund issued', ?)`).run(req.params.id, now);
+        db.run('UPDATE orders SET payment_status = \'refunded\', updated_at = ? WHERE id = ?', [now, req.params.id]);
+        db.run(`INSERT INTO order_timeline (order_id, label, created_at) VALUES (?, 'Full refund issued', ?)`, [req.params.id, now]);
         break;
       }
       case 'chat': {
@@ -400,7 +396,7 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
         if (!text) {
           const e = new Error('Empty message'); e.status = 400; throw e;
         }
-        db.prepare(`INSERT INTO order_chat (order_id, from_actor, text, created_at) VALUES (?, ?, ?, ?)`).run(req.params.id, actor, text, now);
+        db.run(`INSERT INTO order_chat (order_id, from_actor, text, created_at) VALUES (?, ?, ?, ?)`, [req.params.id, actor, text, now]);
         break;
       }
       default: {
@@ -409,20 +405,16 @@ router.post('/:id/action', requireAuth, async (req, res, next) => {
     }
 
     // Recompute totals for the order response
-    const order = db.prepare(`SELECT * FROM orders WHERE id = ?`).get(req.params.id);
-    const items = db.prepare('SELECT * FROM order_items WHERE order_id = ? ORDER BY created_at ASC').all(req.params.id);
-    return { ...parseOrder(order), items };
-  });
-
-  try {
-    const result = tx();
-    res.json(result);
+    const order = db.get(`SELECT * FROM orders WHERE id = ?`, [req.params.id]);
+    const items = db.all('SELECT * FROM order_items WHERE order_id = ? ORDER BY created_at ASC', [req.params.id]);
+    saveDb();
+    res.json({ ...parseOrder(order), items });
   } catch (e) { next(e); }
 });
 
 function recomputeTotals(orderId) {
-  const o = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId);
-  const items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(orderId);
+  const o = db.get('SELECT * FROM orders WHERE id = ?', [orderId]);
+  const items = db.all('SELECT * FROM order_items WHERE order_id = ?', [orderId]);
   let subtotal = 0;
   for (const it of items) {
     if (it.state === 'refunded') continue;
@@ -430,11 +422,11 @@ function recomputeTotals(orderId) {
     subtotal += it.qty * price;
   }
   const settings = getSettings();
-  const store = db.prepare('SELECT delivery_fee FROM stores WHERE id = ?').get(o.store_id);
+  const store = db.get('SELECT delivery_fee FROM stores WHERE id = ?', [o.store_id]);
   const { delivery, service, tax, total } = computeFees(subtotal, settings, store.delivery_fee, o.slot_peak ? Number(settings.peak_slot_surcharge || 20) : 0);
   const tip = o.tip || 0;
   const finalTotal = +(total + tip).toFixed(2);
-  db.prepare(`UPDATE orders SET subtotal = ?, delivery_fee = ?, service_fee = ?, tax = ?, total = ?, updated_at = datetime('now') WHERE id = ?`).run(subtotal, delivery, service, tax, finalTotal, orderId);
+  db.run(`UPDATE orders SET subtotal = ?, delivery_fee = ?, service_fee = ?, tax = ?, total = ?, updated_at = datetime('now') WHERE id = ?`, [subtotal, delivery, service, tax, finalTotal, orderId]);
 }
 
 function parseOrder(o) {

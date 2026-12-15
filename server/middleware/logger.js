@@ -31,7 +31,7 @@ export function auditLog({ actor, action, entityType, entityId, oldValues, newVa
   try {
     const ip = req && req.ip ? req.ip : '-';
     const sql = 'INSERT INTO audit_logs (actor_id, actor_role, actor_name, action, entity_type, entity_id, old_values, new_values, ip_address, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
-    db.prepare(sql).run(
+    db.run(sql, [
       actor && actor.id ? actor.id : null,
       actor && actor.role ? actor.role : null,
       actor && actor.name ? actor.name : null,
@@ -42,7 +42,7 @@ export function auditLog({ actor, action, entityType, entityId, oldValues, newVa
       newValues ? JSON.stringify(newValues) : null,
       ip,
       req && req.headers && req.headers['user-agent'] ? req.headers['user-agent'] : '-'
-    );
+    ]);
   } catch (e) {
     logger.error('audit log failed: ' + e.message);
   }

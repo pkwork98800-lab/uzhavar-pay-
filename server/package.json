@@ -5,12 +5,10 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
-    "postinstall": "node postinstall.cjs",
     "test": "set NODE_ENV=test&& node --test test/*.test.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^13.2.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^4.21.2",
@@ -18,7 +16,7 @@
     "express-validator": "^7.3.2",
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
-    "node-gyp": "^10.1.0",
+    "sql.js": "^1.10.0",
     "uuid": "^14.0.3",
     "winston": "^3.19.0"
   }

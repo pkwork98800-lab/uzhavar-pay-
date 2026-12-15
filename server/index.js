@@ -3,7 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
-import { db, runMigrations, closeDb } from './db.js';
+import { db, initDb, runMigrations, closeDb } from './db.js';
 import { seed, seedUsers } from './seed.js';
 import { logger, requestLogger } from './middleware/logger.js';
 import { requestId, errorHandler, notFound } from './middleware/errors.js';
@@ -85,6 +85,7 @@ process.on('SIGTERM', () => {
 
 // Initialize DB, run migrations, seed, then start
 async function start() {
+  await initDb();
   await runMigrations();
   await seed();
   await seedUsers();

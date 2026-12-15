@@ -1,6 +1,6 @@
 // Uzhavar Pay — Catalog routes (store + products)
 import express from 'express';
-import { db } from '../db.js';
+import { db, saveDb } from '../db.js';
 import { requireAuth, requireRole, requireAdmin } from '../middleware/auth.js';
 import { apiRateLimit, securityHeaders } from '../middleware/rate-limit.js';
 import { requestLogger } from '../middleware/logger.js';
@@ -16,20 +16,20 @@ router.use(securityHeaders);
 router.use(apiRateLimit);
 
 // GET /api/catalog/store — single Uzhavar Pay store
-router.get('/store', async (req, res) => {
-  const store = db.prepare('SELECT * FROM stores WHERE slug = ?').get('uzhavar-pay');
+router.get('/store', async (_req, res) => {
+  const store = db.get('SELECT * FROM stores WHERE slug = ?', ['uzhavar-pay']);
   if (!store) return res.status(404).json({ error: 'Store not found' });
   res.json({ store });
 });
 
 // GET /api/catalog/bootstrap — public read-only catalog snapshot (includes orders if authenticated)
 router.get('/bootstrap', async (req, res) => {
-  const store = db.prepare('SELECT * FROM stores WHERE slug = ?').get('uzhavar-pay');
+  const store = db.get('SELECT * FROM stores WHERE slug = ?', ['uzhavar-pay']);
   if (!store) return res.status(404).json({ error: 'Store not found' });
-  const products = db.prepare('SELECT * FROM products WHERE store_id = ? ORDER BY name ASC').all(store.id);
-  const shoppers = db.prepare("SELECT * FROM shoppers WHERE status = 'approved' ORDER BY name ASC").all();
+  const products = db.all('SELECT * FROM products WHERE store_id = ? ORDER BY name ASC', [store.id]);
+  const shoppers = db.all("SELECT * FROM shoppers WHERE status = 'approved' ORDER BY name ASC");
   const settings = {};
-  db.prepare('SELECT key, value FROM settings').all().forEach(r => { settings[r.key] = r.value; });
+  db.all('SELECT key, value FROM settings').forEach(r => { settings[r.key] = r.value; });
 
   const response = {
     stores: [{ ...store }],
@@ -49,17 +49,17 @@ router.get('/bootstrap', async (req, res) => {
       const role = payload.role;
       let orders;
       if (role === 'customer') {
-        orders = db.prepare('SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.customer_id = ? ORDER BY o.created_at DESC').all(userId);
+        orders = db.all('SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.customer_id = ? ORDER BY o.created_at DESC', [userId]);
       } else if (role === 'shopper') {
-        const sp = db.prepare('SELECT * FROM shoppers WHERE user_id = ?').get(userId);
+        const sp = db.get('SELECT * FROM shoppers WHERE user_id = ?', [userId]);
         if (sp) {
-          orders = db.prepare('SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.shopper_id = ? ORDER BY o.created_at DESC').all(sp.id);
+          orders = db.all('SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id WHERE o.shopper_id = ? ORDER BY o.created_at DESC', [sp.id]);
         } else {
           orders = [];
         }
       } else {
         // admin: all orders
-        orders = db.prepare('SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id ORDER BY o.created_at DESC').all();
+        orders = db.all('SELECT o.*, s.name AS store_name FROM orders o JOIN stores s ON o.store_id = s.id ORDER BY o.created_at DESC');
       }
       response.orders = orders.map(parseOrder);
     } catch { /* token invalid, return without orders */ }
@@ -69,10 +69,10 @@ router.get('/bootstrap', async (req, res) => {
 });
 
 // GET /api/catalog/products — all products for the single store
-router.get('/products', async (req, res) => {
-  const store = db.prepare('SELECT id FROM stores WHERE slug = ?').get('uzhavar-pay');
+router.get('/products', async (_req, res) => {
+  const store = db.get('SELECT id FROM stores WHERE slug = ?', ['uzhavar-pay']);
   if (!store) return res.status(404).json({ error: 'Store not found' });
-  const products = db.prepare('SELECT * FROM products WHERE store_id = ? ORDER BY name ASC').all(store.id);
+  const products = db.all('SELECT * FROM products WHERE store_id = ? ORDER BY name ASC', [store.id]);
   res.json({ products, storeId: store.id });
 });
 
@@ -80,7 +80,7 @@ router.get('/products', async (req, res) => {
 router.patch('/products/:id', requireAuth, requireAdmin, async (req, res, next) => {
   try {
     const { price, stock } = req.body;
-    const product = db.prepare('SELECT * FROM products WHERE id = ?').get(req.params.id);
+    const product = db.get('SELECT * FROM products WHERE id = ?', [req.params.id]);
     if (!product) return res.status(404).json({ error: 'Product not found' });
 
     const old = { price: product.price, stock: product.stock };
@@ -98,8 +98,9 @@ router.patch('/products/:id', requireAuth, requireAdmin, async (req, res, next) 
     updates.push('updated_at = datetime(\'now\')');
     values.push(req.params.id);
 
-    db.prepare(`UPDATE products SET ${updates.join(', ')} WHERE id = ?`).run(...values);
-    const updated = db.prepare('SELECT * FROM products WHERE id = ?').get(req.params.id);
+    db.run(`UPDATE products SET ${updates.join(', ')} WHERE id = ?`, values);
+    const updated = db.get('SELECT * FROM products WHERE id = ?', [req.params.id]);
+    saveDb();
     auditLog({ actor: req.user, action: 'update_product', entityType: 'product', entityId: req.params.id, oldValues: old, newValues: { price: updated.price, stock: updated.stock }, req });
     res.json(updated);
   } catch (e) { next(e); }
@@ -108,7 +109,7 @@ router.patch('/products/:id', requireAuth, requireAdmin, async (req, res, next) 
 // PATCH /api/catalog/store — admin only: update store settings
 router.patch('/store', requireAuth, requireAdmin, async (req, res, next) => {
   try {
-    const store = db.prepare('SELECT * FROM stores WHERE slug = ?').get('uzhavar-pay');
+    const store = db.get('SELECT * FROM stores WHERE slug = ?', ['uzhavar-pay']);
     if (!store) return res.status(404).json({ error: 'Store not found' });
     const { delivery_fee, min_basket, is_open, hours, tagline, address } = req.body;
     const old = { delivery_fee: store.delivery_fee, min_basket: store.min_basket, is_open: store.is_open };
@@ -122,8 +123,9 @@ router.patch('/store', requireAuth, requireAdmin, async (req, res, next) => {
     if (updates.length === 0) return res.json(store);
     updates.push('updated_at = datetime(\'now\')');
     values.push(store.id);
-    db.prepare(`UPDATE stores SET ${updates.join(', ')} WHERE id = ?`).run(...values);
-    const updated = db.prepare('SELECT * FROM stores WHERE id = ?').get(store.id);
+    db.run(`UPDATE stores SET ${updates.join(', ')} WHERE id = ?`, values);
+    const updated = db.get('SELECT * FROM stores WHERE id = ?', [store.id]);
+    saveDb();
     auditLog({ actor: req.user, action: 'update_store', entityType: 'store', entityId: store.id, oldValues: old, newValues: { delivery_fee: updated.delivery_fee, min_basket: updated.min_basket, is_open: updated.is_open }, req });
     res.json(updated);
   } catch (e) { next(e); }
